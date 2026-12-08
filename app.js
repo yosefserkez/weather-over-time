@@ -162,7 +162,6 @@ function avg(k) {
   return a.length ? a.reduce((s, r) => s + r[k], 0) / a.length : null;
 }
 let highlightedYear = null,
-  birthdayYear = null,
   revealSharedYear = false;
 function cards() {
   const high = extreme("high"),
@@ -334,39 +333,7 @@ function renderInsights() {
   frequency.textContent = clauses.length
     ? "On " + dateName + ", " + clauses.join(", and ") + "."
     : "";
-  const result = $("birthday-result");
-  result.hidden = !birthdayYear;
-  if (!birthdayYear) return;
-  const row = rows.find((r) => r.year === birthdayYear);
-  const label = dateName + ", " + birthdayYear;
-  if (!row) {
-    result.textContent = loading
-      ? "Looking for " + label + "…"
-      : "No observation is available for " + label + ".";
-    return;
-  }
-  const observed = rows.filter((r) => valid(r.high));
-  const rank = 1 + observed.filter((r) => r.high > row.high).length;
-  const tied = observed.filter((r) => r.high === row.high).length > 1;
-  const headline = document.createElement("strong");
-  headline.textContent = label;
-  const summary = document.createElement("p");
-  summary.textContent = valid(row.high)
-    ? "High of " +
-      fmt(row.high, "high") +
-      unit("high") +
-      " · " +
-      (tied ? "Tied for rank " : "Rank ") +
-      rank +
-      " of " +
-      observed.length +
-      " by highest temperature" +
-      (loading ? " so far." : ".")
-    : "The high temperature is unavailable for this observation.";
-  const link = document.createElement("button");
-  link.textContent = "View year in table ↗";
-  link.onclick = () => selectYear(birthdayYear);
-  result.replaceChildren(headline, summary, link);
+
 }
 function ordered() {
   return [...rows].sort((a, b) => {
@@ -478,11 +445,7 @@ function table() {
       : "";
   if (revealSharedYear && chosen) {
     revealSharedYear = false;
-    requestAnimationFrame(() => {
-      if (birthdayYear === chosen.year)
-        $("birthday-result").scrollIntoView({ block: "center" });
-      else revealYear(chosen.year);
-    });
+    requestAnimationFrame(() => revealYear(chosen.year));
   }
 }
 function draw() {
@@ -1465,25 +1428,8 @@ window.addEventListener("resize", positionDateMenu);
 window.addEventListener("scroll", positionDateMenu);
 function clearYearSelection() {
   highlightedYear = null;
-  birthdayYear = null;
   revealSharedYear = false;
 }
-$("birthday-date").max = endDate;
-$("birthday-form").onsubmit = (e) => {
-  e.preventDefault();
-  if (!$("birthday-form").reportValidity()) return;
-  const [year, month, day] = $("birthday-date").value.split("-").map(Number);
-  highlightedYear = year;
-  birthdayYear = year;
-  revealSharedYear = false;
-  if (month === +$("month").value && day === +$("day").value) {
-    render();
-    return;
-  }
-  $("month").value = month;
-  days(day);
-  load(place);
-};
 function shareURL() {
   const url = new URL(location.href);
   const q = new URLSearchParams({
@@ -1495,7 +1441,6 @@ function shareURL() {
     chart: mode,
   });
   if (highlightedYear) q.set("year", highlightedYear);
-  if (birthdayYear && birthdayYear === highlightedYear) q.set("compare", "1");
   url.hash = q.toString();
   return url.href;
 }
@@ -1556,10 +1501,6 @@ function restoreSharedView() {
     year <= yesterday.getFullYear()
   ) {
     highlightedYear = year;
-    if (q.get("compare") === "1" && day <= new Date(year, month, 0).getDate()) {
-      birthdayYear = year;
-      $("birthday-date").value = year + "-" + q.get("date");
-    }
     revealSharedYear = true;
   }
   load({

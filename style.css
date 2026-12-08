@@ -1237,20 +1237,10 @@ footer a {
   padding: 9px 12px;
   margin-bottom: 10px;
 }
-.birthday-panel {
-  padding: 20px 24px;
-  margin-top: 20px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 15px 24px;
-  align-items: center;
-}
-.birthday-panel p,
 #share-description {
   font-size: 13px;
   margin: 4px 0;
 }
-#birthday-form label,
 #share-dialog label {
   display: block;
   font-size: 11px;
@@ -1258,34 +1248,17 @@ footer a {
   color: #4e625d;
   margin-bottom: 5px;
 }
-#birthday-form > div {
-  display: flex;
-  gap: 6px;
-}
-#birthday-date,
 #share-url {
   border: 1px solid #d1dcd6;
   border-radius: 7px;
   padding: 7px 9px;
   min-width: 0;
 }
-#birthday-form button,
 #copy-view {
   padding: 7px 10px;
   background: #37594f;
   color: white;
   font-size: 12px;
-}
-#birthday-result {
-  grid-column: 1/-1;
-  background: #eff5f1;
-  padding: 12px 14px;
-  border-radius: 8px;
-}
-#birthday-result button {
-  font-size: 12px;
-  padding: 5px 8px;
-  margin-top: 4px;
 }
 #share-dialog {
   width: min(420px, 92vw);
@@ -1316,11 +1289,6 @@ footer a {
   margin-left: 8px;
 }
 @media (max-width: 680px) {
-  .birthday-panel {
-    grid-template-columns: 1fr;
-    padding: 15px;
-    gap: 10px;
-  }
   .header-actions .export {
     padding: 7px;
   }
