@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8fafc" />
+    <title>Weather Atlas · On this day</title>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="art.js"></script>
+    <script defer src="photos.js"></script>
+    <script defer src="stations.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="./"
+          ><span class="logo"
+            ><svg
+              viewBox="0 0 32 32"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <circle cx="20" cy="10" r="3.2" />
+              <path
+                d="m4 24 9-14 8 14M15 24l6-9 7 9M9.5 15.5l3.5 2 2.5-3"
+              /></svg></span
+          >Weather Atlas</a
+        ><span class="headersep"></span
+        ><span class="archive">Historical dashboard</span>
+        <div class="header-actions">
+          <button id="share-view" class="export" aria-label="Share this view">
+            <i data-i="share"></i><span>Share</span></button
+          ><button id="export" class="export" aria-label="Export CSV">
+            <i data-i="download"></i><span>Export CSV</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="controls panel">
+        <div class="hero" id="hero">
+          <img id="city-photo" hidden alt="" />
+          <svg
+            class="contours"
+            viewBox="0 0 520 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+          >
+            <defs>
+              <path
+                id="ridge"
+                d="M-20 100C70 112 75 16 169 40S249 116 335 55 418 25 550-8"
+              />
+            </defs>
+            <use href="#ridge" y="-42" />
+            <use href="#ridge" y="-31" />
+            <use href="#ridge" y="-20" />
+            <use href="#ridge" y="-9" />
+            <use href="#ridge" y="2" />
+            <use href="#ridge" y="13" />
+            <use href="#ridge" y="24" />
+            <use href="#ridge" y="35" />
+            <use href="#ridge" y="46" />
+          </svg>
+          <div class="hero-content">
+            <div class="hero-kicker">
+              <i data-i="calendar"></i>On this day in weather history
+            </div>
+            <h1 id="headline">Weather history</h1>
+            <div class="hero-meta">
+              <i data-i="pin"></i><span id="region"></span
+              ><span id="coords"></span>
+            </div>
+            <div
+              id="current"
+              aria-live="polite"
+              aria-label="Current weather"
+            ></div>
+          </div>
+          <div id="photo-info" hidden>
+            <button
+              type="button"
+              id="credit-trigger"
+              aria-label="Photo credit"
+              aria-controls="photo-credit"
+              aria-expanded="false"
+            >
+              <i data-i="info"></i>
+            </button>
+            <div
+              id="photo-credit"
+              role="region"
+              aria-label="Photo credit"
+              hidden
+            ></div>
+          </div>
+        </div>
+        <div class="filterbar">
+          <div class="location-filter">
+            <label class="filter-label" for="query">Location</label>
+            <div class="location-entry">
+              <div class="searchbox">
+                <i data-i="search"></i>
+                <input
+                  id="query"
+                  autocomplete="off"
+                  placeholder="Search city or ZIP code"
+                  aria-controls="results"
+                />
+                <div id="results" hidden></div>
+              </div>
+              <button
+                id="geo"
+                title="Use my location"
+                aria-label="Use my location"
+              >
+                <i data-i="locate"></i><span>Use my location</span>
+              </button>
+            </div>
+          </div>
+          <div class="date-filter" role="group" aria-labelledby="date-label">
+            <div class="date-label-row">
+              <span class="filter-label" id="date-label">Historical date</span>
+              <div class="day-steps">
+                <button
+                  id="prev-day"
+                  type="button"
+                  aria-label="Previous day"
+                  title="Previous day"
+                >
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="m10 3-5 5 5 5" />
+                  </svg>
+                </button>
+                <button
+                  id="next-day"
+                  type="button"
+                  aria-label="Next day"
+                  title="Next day"
+                >
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="m6 3 5 5-5 5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="date-entry">
+              <i data-i="calendar"></i>
+              <select id="month" hidden></select>
+              <button
+                id="month-trigger"
+                class="date-trigger"
+                role="combobox"
+                aria-label="Month"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="date-options"
+              >
+                <span></span
+                ><svg
+                  viewBox="0 0 16 16"
+                  width="13"
+                  height="13"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="m4 6 4 4 4-4" />
+                </svg>
+              </button>
+              <select id="day" hidden></select>
+              <button
+                id="day-trigger"
+                class="date-trigger"
+                role="combobox"
+                aria-label="Day"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="date-options"
+              >
+                <span></span
+                ><svg
+                  viewBox="0 0 16 16"
+                  width="13"
+                  height="13"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="m4 6 4 4 4-4" />
+                </svg>
+              </button>
+              <div id="date-menu" hidden>
+                <div id="date-menu-title"></div>
+                <div
+                  id="date-options"
+                  role="listbox"
+                  aria-labelledby="date-menu-title"
+                ></div>
+              </div>
+              <button id="today" title="Reset historical date to today">
+                Today
+              </button>
+            </div>
+          </div>
+          <div class="unit-filter" role="group" aria-labelledby="units-label">
+            <span class="filter-label" id="units-label">Units</span>
+            <div class="switch">
+              <button id="fahr" aria-pressed="true">°F</button
+              ><button id="cels" aria-pressed="false">°C</button>
+            </div>
+          </div>
+        </div>
+        <div
+          id="notice"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+      </section>
+      <section class="summary">
+        <div class="sectionhead">
+          <h2>Historical highlights</h2>
+          <span class="meta" id="range"></span>
+        </div>
+        <p id="frequency" hidden></p>
+        <div id="cards"></div>
+      </section>
+      <section class="chartpanel panel">
+        <div class="charthead">
+          <div>
+            <h2>Weather trends</h2>
+            <p id="chartdesc"></p>
+          </div>
+          <div class="tabs">
+            <button data-mode="temp"><i data-i="temp"></i>Temperature</button
+            ><button data-mode="wet"><i data-i="drop"></i>Precipitation</button
+            ><button data-mode="sun"><i data-i="sun"></i>Sunshine</button>
+          </div>
+        </div>
+        <div id="legend"></div>
+        <div class="plot">
+          <canvas
+            id="chart"
+            role="img"
+            aria-label="Historical weather by year"
+          ></canvas>
+        </div>
+      </section>
+      <section class="panel birthday-panel" aria-labelledby="birthday-heading">
+        <div>
+          <h2 id="birthday-heading">Weather on my birthday</h2>
+          <p>See where your birthday’s high ranks for this calendar date.</p>
+        </div>
+        <form id="birthday-form">
+          <label for="birthday-date">Birth date</label>
+          <div>
+            <input
+              type="date"
+              id="birthday-date"
+              min="1940-01-01"
+              required
+            /><button>Compare year</button>
+          </div>
+        </form>
+        <div id="birthday-result" hidden aria-live="polite"></div>
+      </section>
+      <section class="panel tablepanel">
+        <div class="sectionhead">
+          <h2>Year-by-year history</h2>
+          <span id="count" class="meta"></span>
+        </div>
+        <div id="row-detail" hidden></div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr id="columns"></tr>
+            </thead>
+            <tbody id="body"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>
+        Weather data from <a href="https://open-meteo.com/">Open-Meteo</a> and
+        <a href="https://doi.org/10.7289/V5D21VHZ">NOAA GHCN-Daily</a>
+      </footer>
+    </main>
+    <dialog id="share-dialog" aria-labelledby="share-title">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close sharing dialog">
+          ×
+        </button>
+      </form>
+      <h2 id="share-title">Share this view</h2>
+      <p id="share-description"></p>
+      <label for="share-url">View link</label><input id="share-url" readonly />
+      <button id="copy-view"><i data-i="share"></i>Copy link</button
+      ><small id="copy-status" role="status"></small>
+    </dialog>
+  </body>
+</html>
