@@ -603,6 +603,10 @@ td svg {
   max-width: 70px;
 }
 footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
   font-size: 12px;
   margin: 20px 0 35px;
 }
