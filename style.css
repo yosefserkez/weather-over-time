@@ -379,43 +379,6 @@ h2 {
     width: fit-content;
   }
 }
-@media (max-width: 430px) {
-  .filterbar {
-    padding: 13px var(--inset) 16px;
-    gap: 11px 8px;
-  }
-  #geo {
-    padding: 0 7px;
-    font-size: 11px;
-  }
-  .date-entry {
-    gap: 0;
-  }
-  .date-entry > i {
-    margin: 0 2px;
-  }
-  .date-trigger {
-    font-size: 12px;
-  }
-  #today {
-    padding: 0 6px;
-    margin-left: 1px;
-  }
-  .unit-filter .switch button {
-    width: 27px;
-  }
-}
-@media (max-width: 355px) {
-  .date-entry > i {
-    display: none;
-  }
-  #geo span {
-    display: none;
-  }
-  .filterbar {
-    column-gap: 4px;
-  }
-}
 .switch,
 .tabs {
   padding: 3px;
@@ -1151,39 +1114,6 @@ footer a {
   color: inherit;
   text-underline-offset: 2px;
 }
-@media (max-width: 680px) {
-  .hero {
-    align-items: flex-end;
-    min-height: 246px;
-    padding: 52px 17px 28px;
-  }
-  .hero-content {
-    max-width: 100%;
-  }
-  #city-photo {
-    width: 100%;
-    height: 100%;
-    object-position: 60% 45%;
-  }
-  .hero::after {
-    background: linear-gradient(
-      0deg,
-      #f8fafc 8%,
-      #f8fafcf2 51%,
-      #f8fafcde 68%,
-      #f8fafc26 100%
-    );
-  }
-  .hero h1 {
-    font-size: 34px;
-  }
-  .hero #current {
-    margin-top: 11px;
-  }
-  .hero #current {
-    margin-right: 24px;
-  }
-}
 .station-tag {
   display: inline-block;
   color: #42596d;
@@ -1293,15 +1223,174 @@ footer a {
   margin-left: 8px;
 }
 @media (max-width: 680px) {
-  .header-actions .export {
-    padding: 7px;
+  .bar, main {
+    width: calc(100% - 24px);
   }
   .bar {
+    gap: 8px;
+  }
+  .header-actions .export {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .header-actions .export span, #geo span {
+    display: none;
+  }
+  .controls.panel {
+    margin-top: 12px;
+    --inset: 12px;
+  }
+  .hero {
+    align-items: flex-end;
+    min-height: 238px;
+    padding: 54px 18px 18px;
+    background: #263f48;
+    color: white;
+  }
+  #city-photo {
+    width: 100%;
+    object-position: center;
+  }
+  .hero::after {
+    background: linear-gradient(0deg, #112731 0%, #112731e8 43%, #11273182 75%, #11273119);
+  }
+  .hero-content {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 8vw, 42px);
+  }
+  .hero-kicker, .hero-meta, .hero #current, .hero #current small {
+    color: #eff5f5;
+  }
+  .hero .current-icon {
+    color: #ffcf7b;
+  }
+  .hero #current {
+    margin: 12px 34px 0 0;
+    border-color: #ffffff46;
+  }
+  .filterbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 8px;
+    padding: 14px var(--inset);
+  }
+  .location-filter {
+    grid-column: 1;
+  }
+  .unit-filter {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .date-filter {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 7px 6px;
+  }
+  .date-label-row {
+    display: contents;
+  }
+  .date-label-row .filter-label {
+    grid-column: 1 / -1;
+  }
+  .day-steps {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .date-entry {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    gap: 0;
+  }
+  .date-entry > i {
+    display: none;
+  }
+  .day-steps button, #geo {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  .location-entry, .date-entry, .unit-filter .switch {
+    height: 48px;
+    padding: 1px;
+  }
+  .location-entry .searchbox {
     gap: 5px;
+    padding: 0 6px;
+  }
+  .searchbox input {
+    font-size: 16px;
+  }
+  .unit-filter .switch button, .date-trigger, #today {
+    height: 44px;
+  }
+  .unit-filter .switch button {
+    width: 40px;
+  }
+  #month-trigger {
+    min-width: 0;
+    flex: 1;
+    gap: 2px;
+  }
+  #today {
+    padding: 0 6px;
+    margin: 0;
+  }
+  .location-entry {
+    position: relative;
+  }
+  .location-entry .searchbox {
+    position: static;
+  }
+  #results {
+    top: 100%;
+    width: max-content;
+    min-width: 100%;
+    max-width: calc(100vw - 52px);
+  }
+  #results button, .date-option {
+    min-height: 42px;
+  }
+  .metric:has(.record-link) .mlabel {
+    padding-right: 12px;
+  }
+  .metric .illustration {
+    height: 65%;
+    opacity: 0.48;
+  }
+  .charthead .tabs button {
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 48px;
+  }
+  #legend {
+    flex-wrap: wrap;
+  }
+  .scroll th:first-child, .scroll td:first-child {
+    position: sticky;
+    left: 0;
+    background-color: #f6f8fa;
+    box-shadow: 1px 0 #dce2e8;
+  }
+  .scroll .chosen-year td:first-child {
+    background-color: #eaf3ee;
+    box-shadow: inset 3px 0 #557d6b, 1px 0 #dce2e8;
   }
 }
-@media (max-width: 385px) {
-  #share-view span {
-    display: none;
+
+@media (max-width: 370px) {
+  .date-label-row {
+    display: flex;
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+  .date-entry {
+    grid-column: 1 / -1;
   }
 }
